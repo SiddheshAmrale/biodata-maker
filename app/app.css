@@ -1,15 +1,22 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+:root {
+  --color-primary: #7c3aed;
+  --color-secondary: #fbbf24;
+  --color-accent: #10b981;
+  --color-bg: #f9fafb;
+  --color-text: #1e293b;
+  --font-sans: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
 }
 
 html,
 body {
-  @apply bg-white dark:bg-gray-950;
-
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
-  }
+  @apply bg-[var(--color-bg)] text-[var(--color-text)] font-sans;
+}
+.dark html,
+.dark body {
+  color-scheme: dark;
+  @apply bg-gray-950 text-white;
 }
