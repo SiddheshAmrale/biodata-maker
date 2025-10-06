@@ -1,0 +1,42 @@
+{
+  "pages": {
+    "/_not-found/page": [
+      "static/chunks/b95e3_next_dist_e0b8b18a._.js",
+      "static/chunks/b95e3_next_dist_client_components_builtin_layout_d36bdd85.js",
+      "static/chunks/[turbopack]_browser_dev_hmr-client_hmr-client_ts_557b78f2._.js",
+      "static/chunks/b95e3_next_dist_compiled_react-dom_7a06edb3._.js",
+      "static/chunks/b95e3_next_dist_compiled_next-devtools_index_03ecdd7c.js",
+      "static/chunks/b95e3_next_dist_compiled_4d6498ca._.js",
+      "static/chunks/b95e3_next_dist_client_ca34bd2d._.js",
+      "static/chunks/b95e3_next_dist_b9261b2b._.js",
+      "static/chunks/b95e3_@swc_helpers_cjs_e67060b5._.js",
+      "static/chunks/biodata-maker-app_a0ff3932._.js",
+      "static/chunks/turbopack-biodata-maker-app_e50cf92b._.js"
+    ],
+    "/page": [
+      "static/chunks/[root-of-the-server]__14be0fc3._.css",
+      "static/chunks/b95e3_670d66c6._.js",
+      "static/chunks/biodata-maker-app_src_app_ClientBody_tsx_ff8d437a._.js",
+      "static/chunks/biodata-maker-app_src_app_layout_tsx_d36bdd85._.js",
+      "static/chunks/b95e3_next_dist_client_components_builtin_global-error_81921633.js",
+      "static/chunks/b95e3_82de64bd._.js",
+      "static/chunks/biodata-maker-app_src_30254a0c._.js",
+      "static/chunks/b95e3_tailwind-merge_dist_bundle-mjs_mjs_f2557d56._.js",
+      "static/chunks/b95e3_zod_v4_9fff1a6c._.js",
+      "static/chunks/b95e3_pako_dist_pako_esm_mjs_caa61a10._.js",
+      "static/chunks/b95e3_jspdf_dist_jspdf_es_min_bed3ce9f.js",
+      "static/chunks/b95e3_html2canvas_dist_html2canvas_6f0aae07.js",
+      "static/chunks/b95e3_304e5c36._.js",
+      "static/chunks/biodata-maker-app_src_app_page_tsx_81921633._.js",
+      "static/chunks/[turbopack]_browser_dev_hmr-client_hmr-client_ts_557b78f2._.js",
+      "static/chunks/b95e3_next_dist_compiled_react-dom_7a06edb3._.js",
+      "static/chunks/b95e3_next_dist_compiled_next-devtools_index_03ecdd7c.js",
+      "static/chunks/b95e3_next_dist_compiled_4d6498ca._.js",
+      "static/chunks/b95e3_next_dist_client_ca34bd2d._.js",
+      "static/chunks/b95e3_next_dist_b9261b2b._.js",
+      "static/chunks/b95e3_@swc_helpers_cjs_e67060b5._.js",
+      "static/chunks/biodata-maker-app_a0ff3932._.js",
+      "static/chunks/turbopack-biodata-maker-app_e50cf92b._.js"
+    ]
+  }
+}
