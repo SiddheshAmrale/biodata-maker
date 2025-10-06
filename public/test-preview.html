@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Preview Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-item {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; }
+        .warning { background-color: #fff3cd; border-color: #ffeaa7; }
+        .template-image {
+            max-width: 200px;
+            height: auto;
+            border: 1px solid #ddd;
+            margin: 10px 0;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Template Preview Test</h1>
+        
+        <div class="test-item success">
+            <h3>✅ Test 1: Template Images</h3>
+            <p>Verifying template images exist and are accessible:</p>
+            <div id="image-test"></div>
+        </div>
+
+        <div class="test-item info">
+            <h3>ℹ️ Test 2: React App Status</h3>
+            <p>React app should be running on <a href="http://localhost:3000" target="_blank">http://localhost:3000</a></p>
+            <button class="test-button" onclick="window.open('http://localhost:3000', '_blank')">Open React App</button>
+        </div>
+
+        <div class="test-item warning">
+            <h3>⚠️ Test 3: Preview Functionality</h3>
+            <p>To test template preview:</p>
+            <ol>
+                <li>Open the React app</li>
+                <li>Scroll to "Choose Your Template" section</li>
+                <li>Click "Preview Template" on any template</li>
+                <li>Check browser console for debug messages</li>
+                <li>Look for "✅ PREVIEW WORKING" in modal header</li>
+            </ol>
+        </div>
+
+        <div class="test-item info">
+            <h3>📝 Expected Console Messages</h3>
+            <ul>
+                <li>"Preview button clicked for template: [Template Name]"</li>
+                <li>"Preview state set to true"</li>
+                <li>"TemplatePreview render: {template: {...}, isOpen: true}"</li>
+                <li>"TemplatePreview rendering with template: [Template Name]"</li>
+                <li>"✅ TemplatePreview is working! Template: [Template Name]"</li>
+            </ul>
+        </div>
+
+        <div class="test-item success">
+            <h3>🎯 Quick Test</h3>
+            <p>Click the button below to test if the React app is running:</p>
+            <button class="test-button" onclick="testReactApp()">Test React App Connection</button>
+            <div id="react-test-result"></div>
+        </div>
+    </div>
+
+    <script>
+        // Test template images
+        const templateImages = [
+            '/template-images/template-bg-6-wtm.png',
+            '/template-images/template-bg-7-wtm.png',
+            '/template-images/template-bg-9-wtm.png',
+            '/template-images/template-bg-10-wtm.png',
+            '/template-images/template-bg-12-wtm.png',
+            '/template-images/template-bg-13-wtm.png',
+            '/template-images/template-bg-23.png',
+            '/template-images/template-bg-24.png',
+            '/template-images/template-bg-25.png',
+            '/template-images/template-bg-26.png'
+        ];
+
+        function testReactApp() {
+            const resultDiv = document.getElementById('react-test-result');
+            resultDiv.innerHTML = '<p>Testing connection to React app...</p>';
+            
+            fetch('http://localhost:3000')
+                .then(response => {
+                    if (response.ok) {
+                        resultDiv.innerHTML = '<p style="color: green;">✅ React app is running successfully!</p>';
+                    } else {
+                        resultDiv.innerHTML = '<p style="color: red;">❌ React app is not responding properly</p>';
+                    }
+                })
+                .catch(error => {
+                    resultDiv.innerHTML = '<p style="color: red;">❌ React app is not running. Error: ' + error.message + '</p>';
+                });
+        }
+
+        // Test template images
+        const imageTestDiv = document.getElementById('image-test');
+        templateImages.forEach((imagePath, index) => {
+            const img = document.createElement('img');
+            img.src = imagePath;
+            img.alt = `Template ${index + 1}`;
+            img.className = 'template-image';
+            img.onload = () => {
+                img.style.borderColor = 'green';
+                img.title = '✅ Image loaded successfully';
+            };
+            img.onerror = () => {
+                img.style.borderColor = 'red';
+                img.title = '❌ Image failed to load';
+            };
+            imageTestDiv.appendChild(img);
+        });
+    </script>
+</body>
+</html> 
