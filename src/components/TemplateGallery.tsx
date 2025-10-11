@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, KeyboardEvent } from 'react'
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -12,9 +12,11 @@ import { useBiodataStore } from '@/lib/store'
 interface TemplateGalleryProps {
   onTemplateSelect: (template: Template) => void
   onPreview: (template: Template) => void
+  highlightedId?: string
+  onHighlightChange?: (id: string) => void
 }
 
-export default function TemplateGallery({ onTemplateSelect, onPreview }: TemplateGalleryProps) {
+export default function TemplateGallery({ onTemplateSelect, onPreview, highlightedId, onHighlightChange }: TemplateGalleryProps) {
   const { selectedTemplate } = useBiodataStore()
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
 
@@ -42,15 +44,41 @@ export default function TemplateGallery({ onTemplateSelect, onPreview }: Templat
     )
   }
 
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (filteredTemplates.length === 0) return
+    const currentIndex = highlightedId ? filteredTemplates.findIndex(t => t.id === highlightedId) : -1
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      const nextIndex = (currentIndex + 1) % filteredTemplates.length
+      const next = filteredTemplates[nextIndex]
+      onPreview(next)
+      onHighlightChange?.(next.id)
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      const prevIndex = (currentIndex - 1 + filteredTemplates.length) % filteredTemplates.length
+      const prev = filteredTemplates[prevIndex]
+      onPreview(prev)
+      onHighlightChange?.(prev.id)
+    } else if (e.key === 'Enter') {
+      e.preventDefault()
+      const selected = currentIndex >= 0 ? filteredTemplates[currentIndex] : filteredTemplates[0]
+      onTemplateSelect(selected)
+    }
+  }
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" tabIndex={0} onKeyDown={handleKeyDown}>
       {/* Templates Grid - Compact Cards */}
       <div className="grid grid-cols-1 gap-4">
         {filteredTemplates.slice(0, 4).map((template) => (
           <Card 
             key={template.id}
-            className="cursor-pointer hover:shadow-md transition-shadow duration-200 border border-gray-200"
+            className={`cursor-pointer hover:shadow-md transition-shadow duration-200 border ${highlightedId === template.id ? 'ring-2 ring-pink-500 border-pink-400' : 'border-gray-200'}`}
             onClick={() => onPreview(template)}
+            onMouseEnter={() => {
+              onPreview(template)
+              onHighlightChange?.(template.id)
+            }}
           >
             <CardContent className="p-4">
               <div className="flex gap-4">

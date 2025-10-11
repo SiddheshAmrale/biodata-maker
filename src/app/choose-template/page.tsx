@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import TemplateGallery from '@/components/TemplateGallery'
-import TemplatePreview from '@/components/TemplatePreview'
 import { useBiodataStore } from '@/lib/store'
 import { Template } from '@/lib/types'
 import { Button } from '@/components/ui/button'
@@ -12,6 +11,7 @@ export default function ChooseTemplatePage() {
 	const router = useRouter()
 	const { setSelectedTemplate, setCurrentStep } = useBiodataStore()
 	const [previewTemplate, setPreviewTemplate] = useState<Template | null>(null)
+	const [highlightedId, setHighlightedId] = useState<string | undefined>(undefined)
 
 	const handleTemplateSelect = (template: Template) => {
 		setSelectedTemplate(template)
@@ -105,19 +105,12 @@ export default function ChooseTemplatePage() {
 							<h3 className="text-lg font-semibold text-gray-800">Select Template</h3>
 						</div>
 						<div className="p-4">
-							<TemplateGallery onTemplateSelect={handleTemplateSelect} onPreview={setPreviewTemplate} />
+							<TemplateGallery onTemplateSelect={handleTemplateSelect} onPreview={setPreviewTemplate} highlightedId={highlightedId} onHighlightChange={setHighlightedId} />
 						</div>
 					</div>
 				</div>
 
-				{previewTemplate && (
-					<TemplatePreview
-						template={previewTemplate}
-						isOpen={!!previewTemplate}
-						onClose={() => setPreviewTemplate(null)}
-						onSelect={handleTemplateSelect}
-					/>
-				)}
+
 			</div>
 		</main>
 	)
