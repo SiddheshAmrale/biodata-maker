@@ -112,6 +112,20 @@ export class PDFGenerator {
       <div class="relative" style="width: 794px; min-height: 1123px; background-image: url('${this.template.image}'); background-size: cover; background-position: center;">
         <!-- User Data Overlay - Positioned based on template design -->
         <div style="position: absolute; inset: 0;">
+          <!-- Ganesha Symbol -->
+          <div style="position: absolute; top: 16px; left: 50%; transform: translateX(-50%);">
+            <div style="width: 32px; height: 32px; background: #dc2626; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <span style="color: white; font-size: 16px;">🕉️</span>
+            </div>
+          </div>
+          
+          <!-- Sanskrit Text -->
+          <div style="position: absolute; top: 48px; left: 50%; transform: translateX(-50%);">
+            <div style="font-size: 10px; font-weight: 500; color: #dc2626; text-align: center;">
+              ॐ श्री गणेशाय नमः
+            </div>
+          </div>
+          
           <!-- Name - Positioned based on template design -->
           <div style="position: absolute; top: 80px; left: 50%; transform: translateX(-50%);">
             <div style="font-size: 24px; font-weight: bold; color: #1f2937; text-align: center;">
@@ -119,60 +133,59 @@ export class PDFGenerator {
             </div>
           </div>
           
-          <!-- All Details in a single column with proper spacing -->
-          <div style="position: absolute; top: 128px; left: 32px; right: 32px;">
-            <div style="font-size: 14px;">
-              <div style="display: flex; align-items: center; margin-bottom: 12px;">
-                <span style="font-weight: 500; color: #374151; width: 128px;">Name :</span>
-                <span style="color: #1f2937; flex: 1; margin-left: 16px;">${userData.name}</span>
+          <!-- Personal Details Section -->
+          <div style="position: absolute; top: 128px; left: 16px; right: 16px;">
+            <div style="font-size: 10px; font-weight: bold; color: white; margin-bottom: 8px; background: #dc2626; padding: 6px 12px; text-align: center;">PERSONAL DETAILS</div>
+            <div style="font-size: 10px;">
+              <div style="display: flex; align-items: center; margin-bottom: 6px;">
+                <span style="font-weight: bold; color: #1f2937; width: 112px;">Name :</span>
+                <span style="color: #1f2937; flex: 1; margin-left: 12px;">${userData.name}</span>
               </div>
-              <div style="display: flex; align-items: center; margin-bottom: 12px;">
-                <span style="font-weight: 500; color: #374151; width: 128px;">Date Of Birth :</span>
-                <span style="color: #1f2937; flex: 1; margin-left: 16px;">${userData.dateOfBirth}</span>
+              <div style="display: flex; align-items: center; margin-bottom: 6px;">
+                <span style="font-weight: bold; color: #1f2937; width: 112px;">Date Of Birth :</span>
+                <span style="color: #1f2937; flex: 1; margin-left: 12px;">${userData.dateOfBirth}</span>
               </div>
-              <div style="display: flex; align-items: center; margin-bottom: 12px;">
-                <span style="font-weight: 500; color: #374151; width: 128px;">Place Of Birth :</span>
-                <span style="color: #1f2937; flex: 1; margin-left: 16px;">${userData.placeOfBirth}</span>
+            </div>
+          </div>
+          
+          <!-- Family Details Section -->
+          <div style="position: absolute; top: 208px; left: 16px; right: 16px;">
+            <div style="font-size: 10px; font-weight: bold; color: white; margin-bottom: 8px; background: #dc2626; padding: 6px 12px; text-align: center;">FAMILY DETAILS</div>
+            <div style="font-size: 10px;">
+              <div style="display: flex; align-items: center; margin-bottom: 6px;">
+                <span style="font-weight: bold; color: #1f2937; width: 112px;">Time Of Birth :</span>
+                <span style="color: #1f2937; flex: 1; margin-left: 12px;">${userData.timeOfBirth}</span>
               </div>
-              <div style="display: flex; align-items: center; margin-bottom: 12px;">
-                <span style="font-weight: 500; color: #374151; width: 128px;">Father's Name :</span>
-                <span style="color: #1f2937; flex: 1; margin-left: 16px;">${userData.fatherName}</span>
+              <div style="display: flex; align-items: center; margin-bottom: 6px;">
+                <span style="font-weight: bold; color: #1f2937; width: 112px;">Father's Name :</span>
+                <span style="color: #1f2937; flex: 1; margin-left: 12px;">${userData.fatherName}</span>
               </div>
-              <div style="display: flex; align-items: center; margin-bottom: 12px;">
-                <span style="font-weight: 500; color: #374151; width: 128px;">Height :</span>
-                <span style="color: #1f2937; flex: 1; margin-left: 16px;">${userData.height}</span>
+              <div style="display: flex; align-items: center; margin-bottom: 6px;">
+                <span style="font-weight: bold; color: #1f2937; width: 112px;">Rashi :</span>
+                <span style="color: #1f2937; flex: 1; margin-left: 12px;">${userData.rashi}</span>
               </div>
-              <div style="display: flex; align-items: center; margin-bottom: 12px;">
-                <span style="font-weight: 500; color: #374151; width: 128px;">Father's Occupation :</span>
-                <span style="color: #1f2937; flex: 1; margin-left: 16px;">${userData.fatherOccupation}</span>
+              <div style="display: flex; align-items: center; margin-bottom: 6px;">
+                <span style="font-weight: bold; color: #1f2937; width: 112px;">Father's Occupation :</span>
+                <span style="color: #1f2937; flex: 1; margin-left: 12px;">${userData.fatherOccupation}</span>
               </div>
-              <div style="display: flex; align-items: center; margin-bottom: 12px;">
-                <span style="font-weight: 500; color: #374151; width: 128px;">Education :</span>
-                <span style="color: #1f2937; flex: 1; margin-left: 16px;">${userData.education}</span>
+            </div>
+          </div>
+          
+          <!-- Contact Details Section -->
+          <div style="position: absolute; top: 288px; left: 16px; right: 16px;">
+            <div style="font-size: 10px; font-weight: bold; color: white; margin-bottom: 8px; background: #dc2626; padding: 6px 12px; text-align: center;">CONTACT DETAILS</div>
+            <div style="font-size: 10px;">
+              <div style="display: flex; align-items: center; margin-bottom: 6px;">
+                <span style="font-weight: bold; color: #1f2937; width: 112px;">Mother's Name :</span>
+                <span style="color: #1f2937; flex: 1; margin-left: 12px;">${userData.motherName}</span>
               </div>
-              <div style="display: flex; align-items: center; margin-bottom: 12px;">
-                <span style="font-weight: 500; color: #374151; width: 128px;">Mother's Name :</span>
-                <span style="color: #1f2937; flex: 1; margin-left: 16px;">${userData.motherName}</span>
+              <div style="display: flex; align-items: center; margin-bottom: 6px;">
+                <span style="font-weight: bold; color: #1f2937; width: 112px;">Contact Person :</span>
+                <span style="color: #1f2937; flex: 1; margin-left: 12px;">${userData.contactPerson}</span>
               </div>
-              <div style="display: flex; align-items: center; margin-bottom: 12px;">
-                <span style="font-weight: 500; color: #374151; width: 128px;">Occupation :</span>
-                <span style="color: #1f2937; flex: 1; margin-left: 16px;">${userData.occupation}</span>
-              </div>
-              <div style="display: flex; align-items: center; margin-bottom: 12px;">
-                <span style="font-weight: 500; color: #374151; width: 128px;">Email :</span>
-                <span style="color: #1f2937; flex: 1; margin-left: 16px;">${userData.email}</span>
-              </div>
-              <div style="display: flex; align-items: center; margin-bottom: 12px;">
-                <span style="font-weight: 500; color: #374151; width: 128px;">Complexion :</span>
-                <span style="color: #1f2937; flex: 1; margin-left: 16px;">${userData.complexion}</span>
-              </div>
-              <div style="display: flex; align-items: center; margin-bottom: 12px;">
-                <span style="font-weight: 500; color: #374151; width: 128px;">Address :</span>
-                <span style="color: #1f2937; flex: 1; margin-left: 16px;">${userData.address}</span>
-              </div>
-              <div style="display: flex; align-items: center; margin-bottom: 12px;">
-                <span style="font-weight: 500; color: #374151; width: 128px;">Rashi :</span>
-                <span style="color: #1f2937; flex: 1; margin-left: 16px;">${userData.rashi}</span>
+              <div style="display: flex; align-items: center; margin-bottom: 6px;">
+                <span style="font-weight: bold; color: #1f2937; width: 112px;">Contact Number :</span>
+                <span style="color: #1f2937; flex: 1; margin-left: 12px;">${userData.contactNumber}</span>
               </div>
             </div>
           </div>

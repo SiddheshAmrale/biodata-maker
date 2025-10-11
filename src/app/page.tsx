@@ -105,69 +105,65 @@ export default function Home() {
                       style={{ minHeight: '600px' }}
                     />
                     
-                    {/* User Data Overlay - Positioned based on template design */}
+                    {/* User Data Overlay - Positioned based on template design */
+                    }
                     <div className="absolute inset-0">
-                      {/* Name - Positioned based on template design */}
-                      <div className="absolute top-16 left-1/2 transform -translate-x-1/2">
-                        <div className="text-lg font-bold text-gray-800 text-center">
-                          {useBiodataStore.getState().formData.name || 'Your Name'}
+                      
+                      {/* Name heading removed to avoid duplication with Personal Details */}
+                      
+                      {/* Personal Details Section */}
+                      <div className="absolute top-32 left-4 right-4">
+                        <div className="bg-red-600 text-white text-xs font-bold py-1.5 px-3 mb-2">PERSONAL DETAILS</div>
+                        <div className="space-y-1.5 text-xs">
+                          <div className="flex justify-between items-center">
+                            <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Name :</span>
+                            <span className="text-gray-800 flex-1 ml-3">{useBiodataStore.getState().formData.name || 'Your Name'}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Date Of Birth :</span>
+                            <span className="text-gray-800 flex-1 ml-3">{useBiodataStore.getState().formData.dateOfBirth || 'DD/MM/YYYY'}</span>
+                          </div>
                         </div>
                       </div>
                       
-                      {/* All Details in a single column with proper spacing */}
-                      <div className="absolute top-28 left-8 right-8">
-                        <div className="space-y-3 text-sm">
+                      {/* Family Details Section */}
+                      <div className="absolute top-52 left-4 right-4">
+                        <div className="bg-red-600 text-white text-xs font-bold py-1.5 px-3 mb-2">FAMILY DETAILS</div>
+                        <div className="space-y-1.5 text-xs">
                           <div className="flex justify-between items-center">
-                            <span className="font-medium text-gray-700 w-32">Name :</span>
-                            <span className="text-gray-800 flex-1 ml-4">{useBiodataStore.getState().formData.name || 'Your Name'}</span>
+                            <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Time Of Birth :</span>
+                            <span className="text-gray-800 flex-1 ml-3">{useBiodataStore.getState().formData.timeOfBirth || 'Time of Birth'}</span>
                           </div>
                           <div className="flex justify-between items-center">
-                            <span className="font-medium text-gray-700 w-32">Date Of Birth :</span>
-                            <span className="text-gray-800 flex-1 ml-4">{useBiodataStore.getState().formData.dateOfBirth || 'DD/MM/YYYY'}</span>
+                            <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Father's Name :</span>
+                            <span className="text-gray-800 flex-1 ml-3">{useBiodataStore.getState().formData.fatherName || 'Father\'s Name'}</span>
                           </div>
                           <div className="flex justify-between items-center">
-                            <span className="font-medium text-gray-700 w-32">Place Of Birth :</span>
-                            <span className="text-gray-800 flex-1 ml-4">{useBiodataStore.getState().formData.placeOfBirth || 'Place of Birth'}</span>
+                            <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Rashi :</span>
+                            <span className="text-gray-800 flex-1 ml-3">{useBiodataStore.getState().formData.rashi || 'Rashi'}</span>
                           </div>
                           <div className="flex justify-between items-center">
-                            <span className="font-medium text-gray-700 w-32">Father's Name :</span>
-                            <span className="text-gray-800 flex-1 ml-4">{useBiodataStore.getState().formData.fatherName || 'Father\'s Name'}</span>
+                            <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Father's Occupation :</span>
+                            <span className="text-gray-800 flex-1 ml-3">{useBiodataStore.getState().formData.fatherOccupation || 'Father\'s Occupation'}</span>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Contact Details Section */}
+                      <div className="absolute top-[30rem] left-4 right-4">
+                        <div className="bg-red-600 text-white text-xs font-bold py-1.5 px-3 mb-2">CONTACT DETAILS</div>
+                        <div className="space-y-1.5 text-xs">
+                          <div className="flex justify-between items-center">
+                            <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Mother's Name :</span>
+                            <span className="text-gray-800 flex-1 ml-3">{useBiodataStore.getState().formData.motherName || 'Mother\'s Name'}</span>
                           </div>
                           <div className="flex justify-between items-center">
-                            <span className="font-medium text-gray-700 w-32">Height :</span>
-                            <span className="text-gray-800 flex-1 ml-4">{useBiodataStore.getState().formData.height || 'Height'}</span>
+                            <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Contact Person :</span>
+                            <span className="text-gray-800 flex-1 ml-3">{useBiodataStore.getState().formData.contactPerson || 'Contact Person'}</span>
                           </div>
                           <div className="flex justify-between items-center">
-                            <span className="font-medium text-gray-700 w-32">Father's Occupation :</span>
-                            <span className="text-gray-800 flex-1 ml-4">{useBiodataStore.getState().formData.fatherOccupation || 'Father\'s Occupation'}</span>
-                          </div>
-                          <div className="flex justify-between items-center">
-                            <span className="font-medium text-gray-700 w-32">Education :</span>
-                            <span className="text-gray-800 flex-1 ml-4">{useBiodataStore.getState().formData.education || 'Education'}</span>
-                          </div>
-                          <div className="flex justify-between items-center">
-                            <span className="font-medium text-gray-700 w-32">Mother's Name :</span>
-                            <span className="text-gray-800 flex-1 ml-4">{useBiodataStore.getState().formData.motherName || 'Mother\'s Name'}</span>
-                          </div>
-                          <div className="flex justify-between items-center">
-                            <span className="font-medium text-gray-700 w-32">Occupation :</span>
-                            <span className="text-gray-800 flex-1 ml-4">{useBiodataStore.getState().formData.occupation || 'Occupation'}</span>
-                          </div>
-                          <div className="flex justify-between items-center">
-                            <span className="font-medium text-gray-700 w-32">Email :</span>
-                            <span className="text-gray-800 flex-1 ml-4">{useBiodataStore.getState().formData.email || 'Email Address'}</span>
-                          </div>
-                          <div className="flex justify-between items-center">
-                            <span className="font-medium text-gray-700 w-32">Complexion :</span>
-                            <span className="text-gray-800 flex-1 ml-4">{useBiodataStore.getState().formData.complexion || 'Complexion'}</span>
-                          </div>
-                          <div className="flex justify-between items-center">
-                            <span className="font-medium text-gray-700 w-32">Address :</span>
-                            <span className="text-gray-800 flex-1 ml-4">{useBiodataStore.getState().formData.address || 'Address'}</span>
-                          </div>
-                          <div className="flex justify-between items-center">
-                            <span className="font-medium text-gray-700 w-32">Rashi :</span>
-                            <span className="text-gray-800 flex-1 ml-4">{useBiodataStore.getState().formData.rashi || 'Rashi'}</span>
+                            <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Contact Number :</span>
+                            <span className="text-gray-800 flex-1 ml-3">{useBiodataStore.getState().formData.contactNumber || 'Contact Number'}</span>
                           </div>
                         </div>
                       </div>
@@ -507,7 +503,7 @@ export default function Home() {
                   </div>
                   <p className="text-sm text-gray-600 mb-4">{template.description}</p>
                   <Button
-                    onClick={() => scrollToForm()}
+                    onClick={() => { window.location.href = '/choose-template' }}
                     className="w-full bg-pink-600 hover:bg-pink-700"
                   >
                     Choose This Template
