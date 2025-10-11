@@ -116,9 +116,9 @@ export default function Home() {
                       {/* Name heading removed to avoid duplication with Personal Details */}
                       
                       {/* Personal Details Section */}
-                      <div className="absolute top-32 left-4 right-4">
-                        <div className="bg-red-600 text-white text-xs font-bold py-1.5 px-3 mb-2">PERSONAL DETAILS</div>
-                        <div className="space-y-1.5 text-xs">
+                      <div className="absolute top-32 left-8 right-8">
+                        <div className="inline-block bg-red-600 text-white text-xs font-bold py-1.5 px-3 mb-2 rounded">PERSONAL DETAILS</div>
+                        <div className="space-y-1 text-[11px]">
                           <div className="flex justify-between items-center">
                             <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Name :</span>
                             <span className="text-gray-800 flex-1 ml-3">{useBiodataStore.getState().formData.name || 'Your Name'}</span>
@@ -131,9 +131,9 @@ export default function Home() {
                       </div>
                       
                       {/* Family Details Section */}
-                      <div className="absolute top-52 left-4 right-4">
-                        <div className="bg-red-600 text-white text-xs font-bold py-1.5 px-3 mb-2">FAMILY DETAILS</div>
-                        <div className="space-y-1.5 text-xs">
+                      <div className="absolute top-52 left-8 right-8">
+                        <div className="inline-block bg-red-600 text-white text-xs font-bold py-1.5 px-3 mb-2 rounded">FAMILY DETAILS</div>
+                        <div className="space-y-1 text-[11px]">
                           <div className="flex justify-between items-center">
                             <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Time Of Birth :</span>
                             <span className="text-gray-800 flex-1 ml-3">{useBiodataStore.getState().formData.timeOfBirth || 'Time of Birth'}</span>
@@ -154,9 +154,9 @@ export default function Home() {
                       </div>
                       
                       {/* Contact Details Section */}
-                      <div className="absolute top-[30rem] left-4 right-4">
-                        <div className="bg-red-600 text-white text-xs font-bold py-1.5 px-3 mb-2">CONTACT DETAILS</div>
-                        <div className="space-y-1.5 text-xs">
+                      <div className="absolute top-[29rem] left-8 right-8">
+                        <div className="inline-block bg-red-600 text-white text-xs font-bold py-1.5 px-3 mb-2 rounded">CONTACT DETAILS</div>
+                        <div className="space-y-1 text-[11px]">
                           <div className="flex justify-between items-center">
                             <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Mother's Name :</span>
                             <span className="text-gray-800 flex-1 ml-3">{useBiodataStore.getState().formData.motherName || 'Mother\'s Name'}</span>
