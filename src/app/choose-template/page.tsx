@@ -21,24 +21,23 @@ export default function ChooseTemplatePage() {
 
 	return (
 		<main className="min-h-screen bg-white">
-			<div className="container mx-auto px-4 py-6">
+			<div className="container mx-auto px-4 py-4 h-screen overflow-hidden flex flex-col">
 				<div className="flex items-center justify-between mb-6">
 					<h1 className="text-2xl font-semibold text-gray-800">Select a Template</h1>
 					<Button variant="outline" onClick={() => router.push('/')}>Back</Button>
 				</div>
 
 				{/* Two-column layout: left preview (with your entered data), right template selection */}
-				<div className="grid lg:grid-cols-2 gap-6">
+				<div className="grid lg:grid-cols-2 gap-6 flex-1 overflow-hidden">
 					{/* Left: live preview overlayed on the template */}
-					<div className="bg-white rounded-lg shadow-lg overflow-hidden">
+					<div className="bg-white rounded-lg shadow-lg overflow-hidden h-full flex flex-col">
 						<div className="bg-gray-50 px-4 py-3 border-b">
 							<h3 className="text-lg font-semibold text-gray-800">Preview</h3>
 						</div>
-						<div className="p-4">
+						<div className="p-4 flex-1 overflow-hidden">
                             <div
-                                className="relative max-w-lg mx-auto rounded-lg overflow-hidden border"
+                                className="relative mx-auto rounded-lg overflow-hidden border h-full"
                                 style={{
-                                    aspectRatio: '210 / 297', // A4 portrait ratio
                                     backgroundImage: `url(${(previewTemplate?.image) || '/template-images/template1.png'})`,
                                     backgroundSize: 'contain',
                                     backgroundRepeat: 'no-repeat',
@@ -46,7 +45,7 @@ export default function ChooseTemplatePage() {
                                 }}
                             >
                                 <div className="absolute inset-0 pt-32 pb-12">
-                                    <div className="h-full w-full px-8 sm:px-10 md:px-12 lg:px-14">
+                                    <div className="h-full w-full pl-20 sm:pl-24 md:pl-28 lg:pl-32 pr-8 sm:pr-10 md:pr-12 lg:pr-14">
                                     {/* Personal Details */}
                                     <div className="mb-2">
                                         <div className="inline-block bg-red-600 text-white text-[10px] font-bold py-[2px] px-2 mb-1.5 rounded">PERSONAL DETAILS</div>
@@ -170,11 +169,11 @@ export default function ChooseTemplatePage() {
 					</div>
 
 					{/* Right: templates */}
-					<div className="bg-white rounded-lg shadow-lg overflow-hidden">
+					<div className="bg-white rounded-lg shadow-lg overflow-hidden h-full flex flex-col">
 						<div className="bg-gray-50 px-4 py-3 border-b flex justify-between items-center">
 							<h3 className="text-lg font-semibold text-gray-800">Select Template</h3>
 						</div>
-						<div className="p-4">
+						<div className="p-4 flex-1 overflow-y-auto">
 							<TemplateGallery onTemplateSelect={handleTemplateSelect} onPreview={setPreviewTemplate} highlightedId={highlightedId} onHighlightChange={setHighlightedId} />
 						</div>
 					</div>
