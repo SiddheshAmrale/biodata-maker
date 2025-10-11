@@ -38,9 +38,20 @@ export default function TemplatePreview({ template, isOpen, onClose, onSelect }:
       occupation: formData.occupation || 'Occupation',
       complexion: formData.complexion || 'Complexion',
       rashi: formData.rashi || 'Rashi',
+      nakshatra: formData.nakshatra || 'Nakshatra',
+      gotra: formData.gotra || 'Gotra',
+      religion: formData.religion || 'Religion',
+      caste: formData.caste || 'Caste',
+      maritalStatus: formData.maritalStatus || 'Marital Status',
+      hobbies: formData.hobbies || 'Hobbies',
+      languages: formData.languages || 'Languages',
       fatherName: formData.fatherName || 'Father\'s Name',
       fatherOccupation: formData.fatherOccupation || 'Father\'s Occupation',
       motherName: formData.motherName || 'Mother\'s Name',
+      motherOccupation: formData.motherOccupation || 'Mother\'s Occupation',
+      siblings: formData.siblings || 'Siblings',
+      familyType: formData.familyType || 'Family Type',
+      familyIncome: formData.familyIncome || 'Family Income',
       contactPerson: formData.contactPerson || 'Contact Person',
       contactNumber: formData.contactNumber || 'Contact Number',
       email: formData.email || 'Email Address',
@@ -58,65 +69,121 @@ export default function TemplatePreview({ template, isOpen, onClose, onSelect }:
           style={{ minHeight: '800px' }}
         />
         
-        {/* User Data Overlay - Positioned based on template design */}
-        <div className="absolute inset-0">
-          {/* header graphics are already part of the template image */}
-
-          {/* Name heading removed to avoid duplication with Personal Details */}
-          
+        {/* User Data Overlay */}
+        <div className="absolute inset-0 p-10">
           {/* Personal Details Section */}
-          <div className="absolute top-32 left-10 right-10">
+          <div className="mb-6">
             <div className="inline-block bg-red-600 text-white text-xs font-bold py-1.5 px-3 mb-2 rounded">PERSONAL DETAILS</div>
             <div className="space-y-1 text-[11px]">
               <div className="flex justify-between items-center">
-                <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Name :</span>
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Name :</span>
                 <span className="text-gray-800 flex-1 ml-3">{userData.name}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Date Of Birth :</span>
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Date Of Birth :</span>
                 <span className="text-gray-800 flex-1 ml-3">{userData.dateOfBirth}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Place Of Birth :</span>
+                <span className="text-gray-800 flex-1 ml-3">{userData.placeOfBirth}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Height :</span>
+                <span className="text-gray-800 flex-1 ml-3">{userData.height}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Education :</span>
+                <span className="text-gray-800 flex-1 ml-3">{userData.education}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Occupation :</span>
+                <span className="text-gray-800 flex-1 ml-3">{userData.occupation}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Complexion :</span>
+                <span className="text-gray-800 flex-1 ml-3">{userData.complexion}</span>
               </div>
             </div>
           </div>
-          
+
           {/* Family Details Section */}
-          <div className="absolute top-52 left-10 right-10">
+          <div className="mb-6">
             <div className="inline-block bg-red-600 text-white text-xs font-bold py-1.5 px-3 mb-2 rounded">FAMILY DETAILS</div>
             <div className="space-y-1 text-[11px]">
               <div className="flex justify-between items-center">
-                <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Time Of Birth :</span>
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Time Of Birth :</span>
                 <span className="text-gray-800 flex-1 ml-3">{userData.timeOfBirth}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Father's Name :</span>
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Nakshatra :</span>
+                <span className="text-gray-800 flex-1 ml-3">{userData.nakshatra}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Gotra :</span>
+                <span className="text-gray-800 flex-1 ml-3">{userData.gotra}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Father's Name :</span>
                 <span className="text-gray-800 flex-1 ml-3">{userData.fatherName}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Rashi :</span>
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Rashi :</span>
                 <span className="text-gray-800 flex-1 ml-3">{userData.rashi}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Father's Occupation :</span>
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Father's Occupation :</span>
                 <span className="text-gray-800 flex-1 ml-3">{userData.fatherOccupation}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Mother's Occupation :</span>
+                <span className="text-gray-800 flex-1 ml-3">{userData.motherOccupation}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Siblings :</span>
+                <span className="text-gray-800 flex-1 ml-3">{userData.siblings}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Family Type :</span>
+                <span className="text-gray-800 flex-1 ml-3">{userData.familyType}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Family Income :</span>
+                <span className="text-gray-800 flex-1 ml-3">{userData.familyIncome}</span>
               </div>
             </div>
           </div>
-          
+
           {/* Contact Details Section */}
-          <div className="absolute top-[29rem] left-10 right-10">
+          <div className="mb-6">
             <div className="inline-block bg-red-600 text-white text-xs font-bold py-1.5 px-3 mb-2 rounded">CONTACT DETAILS</div>
             <div className="space-y-1 text-[11px]">
               <div className="flex justify-between items-center">
-                <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Mother's Name :</span>
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Mother's Name :</span>
                 <span className="text-gray-800 flex-1 ml-3">{userData.motherName}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Contact Person :</span>
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Contact Person :</span>
                 <span className="text-gray-800 flex-1 ml-3">{userData.contactPerson}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="font-bold text-gray-800 w-36 whitespace-nowrap">Contact Number :</span>
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Contact Number :</span>
                 <span className="text-gray-800 flex-1 ml-3">{userData.contactNumber}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Languages :</span>
+                <span className="text-gray-800 flex-1 ml-3">{userData.languages}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Email :</span>
+                <span className="text-gray-800 flex-1 ml-3">{userData.email}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Address :</span>
+                <span className="text-gray-800 flex-1 ml-3">{userData.address}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-gray-800 w-40 whitespace-nowrap">Hobbies :</span>
+                <span className="text-gray-800 flex-1 ml-3">{userData.hobbies}</span>
               </div>
             </div>
           </div>
