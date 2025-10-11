@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -21,6 +22,7 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(false)
   const [previewTemplate, setPreviewTemplate] = useState<Template | null>(null)
   const [showPaymentModal, setShowPaymentModal] = useState(false)
+  const router = useRouter()
 
   const scrollToForm = () => {
     const formElement = document.getElementById('biodata-form')
@@ -35,6 +37,8 @@ export default function Home() {
     await new Promise(resolve => setTimeout(resolve, 1000))
     setIsLoading(false)
     setCurrentStep(2)
+    // Navigate to dedicated choose-template route instead of inline step UI
+    router.push('/choose-template')
   }
 
   const handleTemplateSelect = (template: Template) => {

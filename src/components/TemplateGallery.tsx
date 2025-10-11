@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Eye, Download, Star } from 'lucide-react'
-import { templates, Template } from '@/lib/templates'
+import { templates } from '@/lib/templates'
+import type { Template } from '@/lib/types'
 import { useBiodataStore } from '@/lib/store'
 
 interface TemplateGalleryProps {
@@ -49,7 +50,7 @@ export default function TemplateGallery({ onTemplateSelect, onPreview }: Templat
           <Card 
             key={template.id}
             className="cursor-pointer hover:shadow-md transition-shadow duration-200 border border-gray-200"
-            onClick={() => onTemplateSelect(template)}
+            onClick={() => onPreview(template)}
           >
             <CardContent className="p-4">
               <div className="flex gap-4">
